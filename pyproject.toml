@@ -1,0 +1,25 @@
+[tool.poetry]
+name = "course-project-databases"
+version = "0.1.0"
+description = ""
+authors = ["Konstantin <shirshikk@gmail.com>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.13"
+requests = "^2.32.5"
+
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.4.2"
+isort = "^6.0.1"
+flake8 = "^7.3.0"
+mypy = "^1.18.2"
+
+
+[tool.poetry.group.lint.dependencies]
+black = "^25.9.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
