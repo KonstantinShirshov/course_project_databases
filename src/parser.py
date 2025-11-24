@@ -89,12 +89,17 @@ class HeadHunterAPI(Parser):
         """Метод для получения данных о компаниях"""
         employers = []
         for employer_id in self.companies:
-            response = requests.get(
-                f"https://api.hh.ru/employers/{employer_id}", headers=self.headers
-            )
-            company_info = response.json()
-            dct = {"company_id": company_info["id"], "title": company_info["name"]}
-            employers.append(dct)
+            try:
+                response = requests.get(
+                    f"https://api.hh.ru/employers/{employer_id}",
+                    headers=self.headers
+                )
+                company_info = response.json()
+                dct = {"company_id": company_info["id"], "title": company_info["name"]}
+                employers.append(dct)
+            except requests.exceptions.RequestException:
+                print(f"Ошибка при получении данных компании {employer_id}")
+                continue  # Продолжаем с следующей компанией
         return employers
 
     def format_salary(self, salary: dict) -> float | None:

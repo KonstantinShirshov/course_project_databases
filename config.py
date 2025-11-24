@@ -1,3 +1,4 @@
+import os
 from configparser import ConfigParser
 
 
@@ -5,7 +6,10 @@ def config(filename="database.ini", section="postgresql"):
     # create a parser
     parser = ConfigParser()
     # read config file
-    parser.read(filename)
+    project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    full_path = os.path.join(project_root, 'course_project_databases', filename)
+    print(full_path)
+    parser.read(full_path)
     db = {}
     if parser.has_section(section):
         params = parser.items(section)
